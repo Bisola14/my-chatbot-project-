@@ -1,0 +1,27 @@
+:root { font-family: system-ui, sans-serif; color: #233a37; background: #eef4f1; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.shell { max-width: 760px; margin: 0 auto; padding: 40px 20px 20px; }
+header { margin-bottom: 24px; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .12em; color: #45736a; }
+h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); margin: 8px 0; line-height: 1.2; }
+p { margin: 0; }
+header p, footer { color: #516461; }
+.panel { background: white; border: 1px solid #d7e4de; border-radius: 18px; box-shadow: 0 12px 32px #25473a13; overflow: hidden; }
+.bar { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #e4ece8; }
+#chatbox { display: flex; flex-direction: column; gap: 12px; height: clamp(280px, 44vh, 480px); overflow-y: auto; padding: 20px; }
+.bubble { padding: 12px 16px; border-radius: 14px; max-width: 85%; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-wrap; }
+.bot { align-self: flex-start; background: #edf4f0; }
+.user { align-self: flex-end; background: #235d52; color: white; }
+.bubble small { display: block; margin-top: 6px; font-size: 11px; color: #526a61; }
+.suggestions { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 20px; }
+button { border: 1px solid #235d52; background: #235d52; color: white; padding: 10px 14px; border-radius: 9px; cursor: pointer; font: inherit; }
+.suggestions button, .secondary { background: white; color: #235d52; border-color: #bdcfc7; font-size: 14px; }
+button:disabled { opacity: .55; cursor: wait; }
+button:focus-visible, input:focus-visible { outline: 3px solid #75a99c; outline-offset: 2px; }
+form { display: flex; gap: 10px; padding: 12px 20px 4px; }
+input { min-width: 0; flex: 1; border: 1px solid #bdcfc7; border-radius: 9px; padding: 12px; font: inherit; }
+#status { min-height: 28px; font-size: 13px; padding: 4px 20px 8px; color: #516461; }
+footer { font-size: 12px; margin-top: 16px; line-height: 1.5; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 480px) { .shell { padding: 24px 12px; } .bubble { max-width: 94%; } }

@@ -1,39 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chatbot Interface</title>
-    <link rel="stylesheet" href="styles.css">
-    <script>
-        async function sendMessage() {
-            const userMessage = document.getElementById('userMessage').value;
-            if (!userMessage) return;
-
-            // Display user message
-            const chatbox = document.getElementById('chatbox');
-            chatbox.innerHTML += `<div class="user-message">You: ${userMessage}</div>`;
-
-            // Send message to the backend
-            const response = await fetch('/whatsapp', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: new URLSearchParams({ Body: userMessage })
-            });
-
-            const text = await response.text();
-            chatbox.innerHTML += `<div class="bot-message">Bot: ${text}</div>`;
-            document.getElementById('userMessage').value = ''; // Clear input
-            chatbox.scrollTop = chatbox.scrollHeight; // Scroll to the bottom
-        }
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AF Beauty Castle | Support Demo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="{{ url_for('static', filename='chat.js') }}" defer></script>
 </head>
 <body>
-    <h1>AI-Powered Customer Support Chatbot</h1>
-    <div id="chatbox"></div>
-    <input type="text" id="userMessage" placeholder="Type your message here...">
-    <button onclick="sendMessage()">Send</button>
+<main class="shell">
+  <header>
+    <span class="eyebrow">THESIS PROJECT · UPDATED 2026</span>
+    <h1>Customer support assistant</h1>
+    <p>AF Beauty Castle · AI-powered support prototype</p>
+  </header>
+  <section class="panel" aria-label="Chat assistant">
+    <div class="bar"><strong>Support chat</strong><button id="reset" type="button" class="secondary">New chat</button></div>
+    <div id="chatbox" role="log" aria-live="polite" aria-label="Conversation">
+      <div class="bubble bot">Hello! How can I help you today? Ask about delivery, returns, products or appointments.</div>
+    </div>
+    <div class="suggestions" aria-label="Suggested questions">
+      <button type="button" data-question="How long does delivery take?">Delivery</button>
+      <button type="button" data-question="What is your return policy?">Returns</button>
+      <button type="button" data-question="What products do you offer?">Products</button>
+      <button type="button" data-question="How do I book an appointment?">Appointments</button>
+    </div>
+    <form id="chat-form">
+      <label for="message" class="sr-only">Your message</label>
+      <input id="message" maxlength="600" placeholder="Ask a question…" required autocomplete="off">
+      <button id="send" type="submit">Send</button>
+    </form>
+    <p id="status" role="status"></p>
+  </section>
+  <footer>Portfolio demonstration · Sample business policies · Do not enter personal or payment information.</footer>
+</main>
 </body>
 </html>

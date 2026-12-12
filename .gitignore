@@ -1,3 +1,9 @@
-# Ignore Windows system files
 AppData/
 .ollama/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+ratings.txt
+.pytest_cache/
+.DS_Store
